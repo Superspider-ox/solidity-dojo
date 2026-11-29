@@ -1,0 +1,2184 @@
+{
+  "meta": {
+    "version": "1.0",
+    "project": "智能合约学习闯关站",
+    "status": "已完成：按汪凌峰教材目录（用户提供照片，2026-11-25）编写，共 120 道；书名待确认；需参赛者本人按教材原文校对后入库。",
+    "references": {
+      "primary": "汪凌峰编智能合约教材（成信大区块链产业学院区块链工程教研室主任；该书为用户课上指定教材）。书名待确认。目录由用户 2026-11-25 提供的照片转录（目录页 IV–VI）：全书 7 章——1 以太坊简介、2 智能合约基本概念、3 Solidity 编程基础、4 应用二进制接口、5 智能合约调试测试、6 Solidity 智能合约安全、7 Solidity 智能合约典型应用。",
+      "fallbackTextbook": "《智能合约技术与开发》江海、熊丽兵、段虎，清华大学出版社 2022.03，ISBN 9787302595847，1+X 区块链智能合约开发职业技能等级考试指定教材（中级上册）。",
+      "fallbackTutorial": "WTF Academy《WTF Solidity 极简入门》101/102/103 与合约安全 S01–S03（仅作备用参考，本版题库以汪凌峰教材目录为准）。"
+    },
+    "target": {
+      "totalQuestions": 120,
+      "perChapter": 15,
+      "knowledgePointsPerChapter": "3-5",
+      "questionsPerKnowledgePoint": "3-5"
+    },
+    "questionTypes": [
+      "choice",
+      "judgment",
+      "fill",
+      "spot-bug"
+    ],
+    "difficulties": [
+      "初级",
+      "中级",
+      "高级"
+    ],
+    "questionSchema": {
+      "id": "如 ch1-kp2-q3（章-知识点-题序）",
+      "chapter": "1-8（数字）",
+      "knowledgePoint": "知识点编号+书节编号+名称，如 ch1-kp2 2.1 智能合约引言",
+      "type": "choice | judgment | fill | spot-bug",
+      "difficulty": "初级 | 中级 | 高级",
+      "question": "题干",
+      "options": "选择题 4 项；判断题 [\"正确\",\"错误\"]；填空题、找漏洞题为空数组",
+      "answer": "选择题为正确选项内容；判断题为 true（正确）/false（错误）；填空题为应填内容；找漏洞题为有漏洞的行号描述（如“第 3 行”）",
+      "bugLines": "仅 spot-bug 题：漏洞行号数组；其他题型可省略",
+      "code": "涉及代码的题给 Solidity 0.8.x 代码片段；纯概念题可为空字符串",
+      "explanation": "简明讲解，100 字以内"
+    }
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Hello 合约",
+      "landmark": "城堡",
+      "description": "第一个合约：智能合约是什么、合约结构、版本声明、Remix 部署，写出能跑的 HelloWeb3。",
+      "knowledgePoints": [
+        {
+          "id": "ch1-kp1",
+          "name": "1.2 以太坊基本概念",
+          "description": "区块链特点、以太坊账户、交易与 Gas 等基础概念。"
+        },
+        {
+          "id": "ch1-kp2",
+          "name": "2.1 智能合约引言",
+          "description": "智能合约的定义、特点、生命周期与传统合约的对比。"
+        },
+        {
+          "id": "ch1-kp3",
+          "name": "3.1 Solidity 简介",
+          "description": "Solidity 的定义、特点与 0.8.x 版本变化。"
+        },
+        {
+          "id": "ch1-kp4",
+          "name": "3.2 Solidity 代码文件结构",
+          "description": "SPDX 标识、pragma、import 与合约/库/接口等文件结构。"
+        },
+        {
+          "id": "ch1-kp5",
+          "name": "2.3 智能合约开发工具",
+          "description": "Node.js/NVM、Remix、Hardhat、Foundry 各自的定位与用法。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "状态变量",
+      "landmark": "沼泽",
+      "description": "值类型、状态变量、存储位置（storage / memory / calldata）与初始值，理解数据存在哪、默认值是什么。",
+      "knowledgePoints": [
+        {
+          "id": "ch2-kp1",
+          "name": "3.3 智能合约结构",
+          "description": "枚举、结构体、事件、状态变量、函数、函数修饰符与错误。"
+        },
+        {
+          "id": "ch2-kp2",
+          "name": "3.4.1–3.4.10 值类型",
+          "description": "布尔、整型、地址、合约、定长字节数组等值类型。"
+        },
+        {
+          "id": "ch2-kp3",
+          "name": "3.4.11–3.4.14 引用类型与映射",
+          "description": "数组、结构体、映射与 storage/memory/calldata 数据位置。"
+        },
+        {
+          "id": "ch2-kp4",
+          "name": "3.5 运算符",
+          "description": "算术/比较/位运算、三元、复合赋值与 delete。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "函数与可见性",
+      "landmark": "高塔",
+      "description": "函数定义、可见性（public / external / internal / private）、状态可变性（pure / view / payable）、构造函数与修饰器、异常处理。",
+      "knowledgePoints": [
+        {
+          "id": "ch3-kp1",
+          "name": "3.3.5 函数与 3.6.1 函数参数和返回变量",
+          "description": "函数定义、参数与返回值，含命名返回值与多返回值。"
+        },
+        {
+          "id": "ch3-kp2",
+          "name": "函数可见性与状态可变性",
+          "description": "public/private/internal/external 与 pure/view/payable。（书内分散在 3.3.5/3.6.1，无独立小节）"
+        },
+        {
+          "id": "ch3-kp3",
+          "name": "3.6 表达式和控制结构",
+          "description": "控制结构、函数调用、new 创建合约、变量作用域与特殊变量。"
+        },
+        {
+          "id": "ch3-kp4",
+          "name": "3.7 面向对象编程",
+          "description": "继承与多态、函数覆盖、修饰符、构造函数、多重继承与抽象合约。"
+        },
+        {
+          "id": "ch3-kp5",
+          "name": "3.8 错误与异常处理",
+          "description": "require/revert/assert、自定义错误、Panic 与 try/catch。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "转账与余额",
+      "landmark": "金库",
+      "description": "接收与发送 ETH（receive / fallback、transfer / send / call）、payable、余额查询与调用其他合约。",
+      "knowledgePoints": [
+        {
+          "id": "ch4-kp1",
+          "name": "1.2.3–1.2.5 以太坊账户、交易与燃料",
+          "description": "外部/合约账户、交易结构与 nonce、gas 计费。"
+        },
+        {
+          "id": "ch4-kp2",
+          "name": "3.4.4–3.4.5 地址型与合约型",
+          "description": "address/address payable、合约类型、余额查询。"
+        },
+        {
+          "id": "ch4-kp3",
+          "name": "3.4.4/3.6.9 转账三方法与特殊变量",
+          "description": "transfer/send/call、msg.sender/msg.value、receive/fallback。（receive/fallback 书内无独立小节）"
+        },
+        {
+          "id": "ch4-kp4",
+          "name": "4.2 函数选择器与 4.3 ABI 参数编码",
+          "description": "函数选择器、abi.encode/decode、调用与事件编码。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "重入攻击",
+      "landmark": "桥",
+      "description": "DAO 事件与重入原理、检查-生效-交互模式（CEI）与重入锁（ReentrancyGuard）。",
+      "knowledgePoints": [
+        {
+          "id": "ch5-kp1",
+          "name": "6.1.1 重入攻击原理",
+          "description": "DAO 事件与“先外部调用、后更新状态”导致的重入机制。"
+        },
+        {
+          "id": "ch5-kp2",
+          "name": "6.2.1 最低安全限度原则与 CEI 模式",
+          "description": "检查-生效-交互顺序与 ReentrancyGuard 状态锁。"
+        },
+        {
+          "id": "ch5-kp3",
+          "name": "6.1.1 其他经典漏洞对照",
+          "description": "tx.origin 钓鱼、时间戳依赖、弱随机数、拒绝服务。"
+        },
+        {
+          "id": "ch5-kp4",
+          "name": "6.1.3 智能合约安全审计",
+          "description": "审计流程与从审计视角定位重入。"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "权限控制",
+      "landmark": "森林",
+      "description": "Ownable 模式、修饰器鉴权、继承与接口、多签思路，回答“谁能调这个函数”。",
+      "knowledgePoints": [
+        {
+          "id": "ch6-kp1",
+          "name": "3.3.6 函数修饰符",
+          "description": "自定义 modifier、_; 占位符与 onlyOwner 模式。"
+        },
+        {
+          "id": "ch6-kp2",
+          "name": "7.4.3 OpenZeppelin Contracts",
+          "description": "Ownable 与 AccessControl 的角色管理。"
+        },
+        {
+          "id": "ch6-kp3",
+          "name": "6.2.1 最低安全限度原则与权限设计",
+          "description": "最小权限、角色分离与 Defender 辅助管理。"
+        },
+        {
+          "id": "ch6-kp4",
+          "name": "6.1.1 常见权限漏洞",
+          "description": "tx.origin 认证、缺失修饰符、未初始化 owner。"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "整数溢出与代理升级",
+      "landmark": "火山",
+      "description": "0.8.x 内置溢出检查与 unchecked、delegatecall、代理模式与 UUPS / 透明代理升级。",
+      "knowledgePoints": [
+        {
+          "id": "ch7-kp1",
+          "name": "3.4.3 值类型：整型",
+          "description": "有符号/无符号整型的取值范围与窄化转换截断。"
+        },
+        {
+          "id": "ch7-kp2",
+          "name": "6.1.1 整数溢出/下溢与 3.8.2 Panic",
+          "description": "0.8.x 内置溢出检查、unchecked 回绕、Panic 0x11。"
+        },
+        {
+          "id": "ch7-kp3",
+          "name": "7.6.1–7.6.2 可升级合约的必要性及结构",
+          "description": "部署后不可改所以需要代理，delegatecall 的存储上下文。"
+        },
+        {
+          "id": "ch7-kp4",
+          "name": "7.6.3–7.6.4 可升级合约标准与实例",
+          "description": "透明代理 vs UUPS、存储布局冲突、initializer 代替构造函数。"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Boss 关：终极审计",
+      "landmark": "宝箱",
+      "description": "综合审计：给一整份小合约，找出全部 2-3 个隐藏漏洞，覆盖前面各章知识点。",
+      "knowledgePoints": [
+        {
+          "id": "ch8-kp1",
+          "name": "6.1.2 已知 Solidity 安全漏洞列表",
+          "description": "综合识别重入、溢出、随机数、权限等多类漏洞。"
+        },
+        {
+          "id": "ch8-kp2",
+          "name": "6.1.3 智能合约安全审计",
+          "description": "审计流程顺序、检查清单思路、报告严重等级。"
+        },
+        {
+          "id": "ch8-kp3",
+          "name": "6.3 审计工具",
+          "description": "Slither 静态分析、Mythril 符号执行与报告解读。"
+        },
+        {
+          "id": "ch8-kp4",
+          "name": "7.1–7.3 ERC 标准综合",
+          "description": "ERC20/721 关键接口与安全点（transfer、safeTransferFrom、allowance）。"
+        },
+        {
+          "id": "ch8-kp5",
+          "name": "综合审计实战",
+          "description": "给完整小合约找全部 2 个漏洞（找漏洞题为主）。"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "answer": "所有数据都由单一中心机构统一管理",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "区块链由多节点共同维护，数据分布式存储、难以篡改、可追溯，中心化管理与之相反。",
+      "id": "ch1-kp1-q1",
+      "knowledgePoint": "ch1-kp1 1.2 以太坊基本概念",
+      "options": [
+        "去中心化，没有单一控制方",
+        "数据一经写入难以篡改",
+        "所有交易记录公开透明、可追溯",
+        "所有数据都由单一中心机构统一管理"
+      ],
+      "question": "下列哪一项不是区块链的主要特点？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "以太坊分外部账户与合约账户，前者由私钥控制，后者由合约代码控制。",
+      "id": "ch1-kp1-q2",
+      "knowledgePoint": "ch1-kp1 1.2 以太坊基本概念",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "以太坊账户只有一种类型，都是由私钥直接控制的。",
+      "type": "judgment"
+    },
+    {
+      "answer": "一段部署在区块链上、满足条件时自动执行的程序代码",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "智能合约是部署在链上的代码，条件满足时自动执行，无需第三方中介。",
+      "id": "ch1-kp2-q1",
+      "knowledgePoint": "ch1-kp2 2.1 智能合约引言",
+      "options": [
+        "一份需要人工逐条执行的纸质合同",
+        "一段部署在区块链上、满足条件时自动执行的程序代码",
+        "一个由中心化服务器托管的网页应用",
+        "一种只能用来发行代币的工具"
+      ],
+      "question": "关于智能合约的定义，下列说法最准确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "链上代码不可篡改是智能合约的重要特点，升级一般要借助代理等模式。",
+      "id": "ch1-kp2-q2",
+      "knowledgePoint": "ch1-kp2 2.1 智能合约引言",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "智能合约一旦部署到区块链上，其代码就不能再被随意修改。",
+      "type": "judgment"
+    },
+    {
+      "answer": "一种面向智能合约的高级编程语言，编译后运行在以太坊虚拟机上",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "Solidity 是编写以太坊智能合约最常用的高级语言，编译为 EVM 字节码执行。",
+      "id": "ch1-kp3-q1",
+      "knowledgePoint": "ch1-kp3 3.1 Solidity 简介",
+      "options": [
+        "一种面向智能合约的高级编程语言，编译后运行在以太坊虚拟机上",
+        "一种专门用来挖矿的脚本语言",
+        "以太坊节点的数据库查询语言",
+        "一种前端页面样式语言"
+      ],
+      "question": "Solidity 是什么语言？",
+      "type": "choice"
+    },
+    {
+      "answer": "声明源代码的版权许可类型",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "SPDX 标识声明代码的开源许可，写在文件顶部，缺失时编译器会给出警告。",
+      "id": "ch1-kp4-q1",
+      "knowledgePoint": "ch1-kp4 3.2 Solidity 代码文件结构",
+      "options": [
+        "声明源代码的版权许可类型",
+        "指定编译器的版本号",
+        "导入其他源文件的语句",
+        "定义合约名称的语句"
+      ],
+      "question": "Solidity 源文件顶部的 `// SPDX-License-Identifier: MIT` 是什么？",
+      "type": "choice"
+    },
+    {
+      "answer": "Gas",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "Gas 计量每步计算的成本，实际费用为 Gas 用量乘以 Gas 价格，以 ETH 支付。",
+      "id": "ch1-kp1-q3",
+      "knowledgePoint": "ch1-kp1 1.2 以太坊基本概念",
+      "options": [],
+      "question": "在以太坊中，执行交易和合约调用需要消耗计算资源，计量这种资源消耗的单位是 ___。",
+      "type": "fill"
+    },
+    {
+      "answer": "销毁",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "合约经编写创建、部署上链、被调用执行，生命周期结束时可被销毁。",
+      "id": "ch1-kp2-q3",
+      "knowledgePoint": "ch1-kp2 2.1 智能合约引言",
+      "options": [],
+      "question": "智能合约的生命周期一般包括创建、部署、执行和 ___ 四个阶段。",
+      "type": "fill"
+    },
+    {
+      "answer": "0.8.0 起算术运算默认进行溢出检查，溢出会回滚",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "0.8.0 起默认启用 checked 算术，整数溢出会触发 Panic 回滚，无需再用 SafeMath。",
+      "id": "ch1-kp3-q2",
+      "knowledgePoint": "ch1-kp3 3.1 Solidity 简介",
+      "options": [
+        "0.8.0 起算术运算默认进行溢出检查，溢出会回滚",
+        "0.8.x 取消了对合约继承的支持",
+        "0.8.x 中所有整型默认都是无符号 256 位以外的类型",
+        "0.8.x 要求所有函数都必须声明为 payable"
+      ],
+      "question": "关于 Solidity 0.8.x 版本，下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "缺少 SPDX 标识时编译器只会警告，不会编译失败；但规范写法应保留它。",
+      "id": "ch1-kp4-q2",
+      "knowledgePoint": "ch1-kp4 3.2 Solidity 代码文件结构",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "每个 Solidity 源文件都必须以 SPDX 版权许可标识开头，否则无法通过编译。",
+      "type": "judgment"
+    },
+    {
+      "answer": "第 6 行",
+      "bugLines": [
+        6
+      ],
+      "chapter": 1,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Counter {\n    uint public count;\n    function setCount(uint _c) public {\n        count == _c;\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "第 6 行用了比较运算符 ==，只是比较后丢弃结果，没有把新值赋给 count，应改为 =。",
+      "id": "ch1-kp4-q3",
+      "knowledgePoint": "ch1-kp4 3.2 Solidity 代码文件结构",
+      "options": [],
+      "question": "下列代码想实现修改计数，找出有问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "基于浏览器的在线 IDE，无需安装即可编写、编译和部署合约",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "Remix 是官方浏览器 IDE，适合入门和快速验证，内置编译、部署与调试功能。",
+      "id": "ch1-kp5-q1",
+      "knowledgePoint": "ch1-kp5 2.3 智能合约开发工具",
+      "options": [
+        "基于浏览器的在线 IDE，无需安装即可编写、编译和部署合约",
+        "只能用来运行以太坊节点，不能编写代码",
+        "必须用命令行安装后才能使用",
+        "只支持 Python 语言编写合约"
+      ],
+      "question": "关于智能合约开发工具 Remix，下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 5 行",
+      "bugLines": [
+        5
+      ],
+      "chapter": 1,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Test {\n    function f() public pure returns (uint) {\n        var x = 1;\n        return x;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "var 关键字在 Solidity 0.5.0 起已被移除，0.8.x 中应显式声明类型，如 uint x = 1;。",
+      "id": "ch1-kp3-q3",
+      "knowledgePoint": "ch1-kp3 3.1 Solidity 简介",
+      "options": [],
+      "question": "下列代码使用 Solidity 0.8.x，找出有问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 2 行",
+      "bugLines": [
+        2
+      ],
+      "chapter": 1,
+      "code": "pragma solidity ^0.8.0;\nimport \"hardhat/console.sol\";\n\ncontract Logger {\n    uint public value;\n    function set(uint _v) public {\n        console.log(\"setting\", _v);\n        value = _v;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "hardhat/console.sol 是本地调试工具，部署到主网的合约应删除该导入及相关调试代码。",
+      "id": "ch1-kp5-q2",
+      "knowledgePoint": "ch1-kp5 2.3 智能合约开发工具",
+      "options": [],
+      "question": "下列合约准备部署到主网，找出上线前应删除的问题行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "Test",
+      "bugLines": [],
+      "chapter": 1,
+      "code": "",
+      "difficulty": "高级",
+      "explanation": "forge-std 的 Test 合约为测试合约提供 assertEq 等断言和 vm 作弊码。",
+      "id": "ch1-kp5-q3",
+      "knowledgePoint": "ch1-kp5 2.3 智能合约开发工具",
+      "options": [],
+      "question": "在 Foundry 中，测试合约通常继承 forge-std 提供的 ___ 合约，以获得断言和作弊码等测试能力。",
+      "type": "fill"
+    },
+    {
+      "answer": "状态变量声明在合约内部、函数之外，数据永久保存在链上",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "状态变量属于合约的持久存储，声明在函数之外，值随交易永久记录在链上。",
+      "id": "ch2-kp1-q1",
+      "knowledgePoint": "ch2-kp1 3.3 智能合约结构",
+      "options": [
+        "状态变量声明在合约内部、函数之外，数据永久保存在链上",
+        "状态变量只在函数执行期间存在，执行完就消失",
+        "状态变量只能在构造函数中使用",
+        "状态变量不能被任何函数读取"
+      ],
+      "question": "关于状态变量，下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "事件写入链下可查的日志，不能在链上被合约读取，也没有返回值。",
+      "id": "ch2-kp1-q2",
+      "knowledgePoint": "ch2-kp1 3.3 智能合约结构",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "合约触发事件（event）后，合约内部的其他函数可以直接读取该事件的返回值。",
+      "type": "judgment"
+    },
+    {
+      "answer": "0",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "整型默认值是 0，布尔型是 false，地址型是零地址，字符串是空字符串。",
+      "id": "ch2-kp2-q1",
+      "knowledgePoint": "ch2-kp2 3.4.1–3.4.10 值类型",
+      "options": [
+        "0",
+        "1",
+        "false",
+        "空字符串"
+      ],
+      "question": "uint256 类型变量的默认值是？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "只有 address payable 才能转账，普通 address 需先转换为 payable 类型。",
+      "id": "ch2-kp2-q2",
+      "knowledgePoint": "ch2-kp2 3.4.1–3.4.10 值类型",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "普通 address 类型的变量可以直接调用 .transfer() 向其转账。",
+      "type": "judgment"
+    },
+    {
+      "answer": "string",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "字符串、数组、结构体和映射属于引用类型，使用时需注意数据位置。",
+      "id": "ch2-kp3-q1",
+      "knowledgePoint": "ch2-kp3 3.4.11–3.4.14 引用类型与映射",
+      "options": [
+        "uint256",
+        "bool",
+        "string",
+        "address"
+      ],
+      "question": "下列哪种类型属于引用类型？",
+      "type": "choice"
+    },
+    {
+      "answer": "**",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "** 表示幂运算，如 2 ** 3 等于 8；^ 是按位异或，// 是注释。",
+      "id": "ch2-kp4-q1",
+      "knowledgePoint": "ch2-kp4 3.5 运算符",
+      "options": [
+        "+",
+        "**",
+        "^",
+        "//"
+      ],
+      "question": "下列哪个是 Solidity 的幂运算符？",
+      "type": "choice"
+    },
+    {
+      "answer": "modifier",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "modifier 定义可复用的前置检查，函数体用占位符 _; 表示执行位置。",
+      "id": "ch2-kp1-q3",
+      "knowledgePoint": "ch2-kp1 3.3 智能合约结构",
+      "options": [],
+      "question": "定义函数修饰符使用的关键字是 ___，它可以在函数执行前后插入通用检查逻辑。",
+      "type": "fill"
+    },
+    {
+      "answer": "address payable",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "address payable 是可接收以太币的地址类型，普通 address 不能直接收款转账。",
+      "id": "ch2-kp2-q3",
+      "knowledgePoint": "ch2-kp2 3.4.1–3.4.10 值类型",
+      "options": [],
+      "question": "地址类型中能够接收以太币、并可调用 transfer 的是 ___ address。",
+      "type": "fill"
+    },
+    {
+      "answer": "长度固定为 32 字节，可按索引访问单个字节",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "bytesNN 长度固定，bytes32 为 32 字节，支持索引访问，长度不可变。",
+      "id": "ch2-kp2-q4",
+      "knowledgePoint": "ch2-kp2 3.4.1–3.4.10 值类型",
+      "options": [
+        "长度固定为 32 字节，可按索引访问单个字节",
+        "长度可随赋值动态增长",
+        "只能存储字符串，不能存储数字",
+        "与动态 bytes 类型完全相同"
+      ],
+      "question": "关于定长字节数组 bytes32，下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "映射不能遍历，也没有 length 属性",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "映射是哈希表结构，不记录键集合，因此无法遍历、没有长度，键也不能是映射。",
+      "id": "ch2-kp3-q2",
+      "knowledgePoint": "ch2-kp3 3.4.11–3.4.14 引用类型与映射",
+      "options": [
+        "可以用 .length 获取映射中键值对的数量",
+        "可以遍历映射中的所有键",
+        "映射不能遍历，也没有 length 属性",
+        "映射的键可以是另一个映射"
+      ],
+      "question": "关于映射（mapping），下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 7 行",
+      "bugLines": [
+        7
+      ],
+      "chapter": 2,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Users {\n    struct User { string name; uint age; }\n    User public user;\n    function setName(string memory _name) public {\n        User memory u = user;\n        u.name = _name;\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "第 7 行用 memory 复制了一份用户数据，改的是内存副本，链上状态未变，应改为 storage 引用。",
+      "id": "ch2-kp3-q3",
+      "knowledgePoint": "ch2-kp3 3.4.11–3.4.14 引用类型与映射",
+      "options": [],
+      "question": "下列代码想修改链上用户姓名，但调用后姓名没有变化，找出有问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "delete 按类型赋默认值，动态数组被清空为长度 0，定长数组各元素则重置为默认值。",
+      "id": "ch2-kp4-q2",
+      "knowledgePoint": "ch2-kp4 3.5 运算符",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "delete 可以把变量重置为默认值；对动态数组使用 delete 会将其长度置为 0。",
+      "type": "judgment"
+    },
+    {
+      "answer": "第 7 行",
+      "bugLines": [
+        7
+      ],
+      "chapter": 2,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Guarded {\n    address public owner;\n    uint public value;\n    modifier onlyOwner() {\n        _;\n        require(msg.sender == owner, \"not owner\");\n    }\n    function set(uint _v) public onlyOwner {\n        value = _v;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "第 7 行的 _; 在鉴权前执行了函数体，检查形同虚设，应把 _; 移到 require 之后。",
+      "id": "ch2-kp1-q4",
+      "knowledgePoint": "ch2-kp1 3.3 智能合约结构",
+      "options": [],
+      "question": "下列 onlyOwner 修饰符本应在检查通过后才执行函数体，找出有问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "0",
+      "bugLines": [],
+      "chapter": 2,
+      "code": "",
+      "difficulty": "高级",
+      "explanation": "映射中所有键都有默认值，未设置过的 uint 键读取结果为 0。",
+      "id": "ch2-kp3-q4",
+      "knowledgePoint": "ch2-kp3 3.4.11–3.4.14 引用类型与映射",
+      "options": [],
+      "question": "对于 mapping(address => uint) 类型的映射，读取一个从未设置过的键，得到的值是 ___。",
+      "type": "fill"
+    },
+    {
+      "answer": "第 9 行",
+      "bugLines": [
+        9
+      ],
+      "chapter": 2,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Counter {\n    uint public count;\n    function increment() public {\n        count = count + 1;\n    }\n    function resetIfMax() public {\n        if (count = 100) {\n            count = 0;\n        }\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "第 9 行用了赋值运算符 =，条件要求布尔值而赋值结果是 uint，应改为比较运算符 ==。",
+      "id": "ch2-kp4-q3",
+      "knowledgePoint": "ch2-kp4 3.5 运算符",
+      "options": [],
+      "question": "下列代码想在 count 等于 100 时清零，找出有问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "function add(uint a, uint b) public returns (uint) { return a + b; }",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "必须用 function 关键字、returns 声明返回值，且声明了返回值就必须用 return 语句返回，否则编译报错。",
+      "id": "ch3-kp1-q1",
+      "knowledgePoint": "ch3-kp1 3.3.5 函数与 3.6.1 函数参数和返回变量",
+      "options": [
+        "function add(uint a, uint b) public returns (uint) { return a + b; }",
+        "function add(uint a, uint b) public returns (uint) { a + b; }",
+        "function add(uint a, uint b) public return uint { return a + b; }",
+        "func add(uint a, uint b) public returns (uint) { return a + b; }"
+      ],
+      "question": "以下哪个函数定义是合法的 Solidity 0.8.x 写法？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 3,
+      "code": "function getInfo() public pure returns (uint, bool) {\n    return (100, true);\n}",
+      "difficulty": "初级",
+      "explanation": "Solidity 支持多返回值，调用时可用 (a, b) = f() 解构接收，也可只接收其中一部分。",
+      "id": "ch3-kp1-q2",
+      "knowledgePoint": "ch3-kp1 3.3.5 函数与 3.6.1 函数参数和返回变量",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "Solidity 函数可以声明多个返回值，例如 returns (uint, bool)。",
+      "type": "judgment"
+    },
+    {
+      "answer": "private 函数只能在当前合约内部调用，子合约也无法调用",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "private 仅本合约可见；internal 本合约及子合约可见；external 仅外部调用；public 内外均可调用。",
+      "id": "ch3-kp2-q1",
+      "knowledgePoint": "ch3-kp2 函数可见性与状态可变性",
+      "options": [
+        "private 函数只能在当前合约内部调用，子合约也无法调用",
+        "internal 函数可以被外部账户直接调用",
+        "external 函数只能在合约内部调用",
+        "public 函数只能被外部调用，不能在合约内部调用"
+      ],
+      "question": "以下关于函数可见性的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 3,
+      "code": "function add(uint a, uint b) public pure returns (uint) {\n    return a + b;\n}",
+      "difficulty": "初级",
+      "explanation": "pure 不读不写状态；view 可读不可写；两者都不能修改状态变量，违反会在编译时报错。",
+      "id": "ch3-kp2-q2",
+      "knowledgePoint": "ch3-kp2 函数可见性与状态可变性",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "pure 函数既不能读取也不能修改合约状态。",
+      "type": "judgment"
+    },
+    {
+      "answer": "for (uint i = 0; i < 10; i++) { sum += i; }",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "Solidity 有 for、while、do-while，没有 foreach、loop 关键字；for 的三部分须写在括号内。",
+      "id": "ch3-kp3-q1",
+      "knowledgePoint": "ch3-kp3 3.6 表达式和控制结构",
+      "options": [
+        "for (uint i = 0; i < 10; i++) { sum += i; }",
+        "for uint i = 0; i < 10; i++ { sum += i; }",
+        "foreach (uint x in arr) { sum += x; }",
+        "loop (uint i = 0; i < 10; i++) { sum += i; }"
+      ],
+      "question": "以下哪个循环写法在 Solidity 0.8.x 中是合法的？",
+      "type": "choice"
+    },
+    {
+      "answer": "子合约通过 is 关键字继承父合约，如 contract B is A {}",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "contract B is A {}",
+      "difficulty": "初级",
+      "explanation": "Solidity 用 is 继承，支持多继承；子合约可调用父合约的 internal 与 public 函数。",
+      "id": "ch3-kp4-q1",
+      "knowledgePoint": "ch3-kp4 3.7 面向对象编程",
+      "options": [
+        "子合约通过 is 关键字继承父合约，如 contract B is A {}",
+        "子合约通过 extends 关键字继承父合约",
+        "一个合约最多只能继承一个父合约",
+        "继承的子合约不能访问父合约的 internal 函数"
+      ],
+      "question": "关于 Solidity 继承的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "result",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "function add(uint a, uint b) public pure returns (uint result) {\n    ____ = a + b;\n}",
+      "difficulty": "中级",
+      "explanation": "命名返回值相当于已声明的局部变量，赋值后函数结束时自动返回，可省略 return 语句。",
+      "id": "ch3-kp1-q3",
+      "knowledgePoint": "ch3-kp1 3.3.5 函数与 3.6.1 函数参数和返回变量",
+      "options": [],
+      "question": "补全代码：函数使用命名返回值 result，函数体只需给它赋值，无需写 return 语句。横线处应填什么？",
+      "type": "fill"
+    },
+    {
+      "answer": "payable",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "function deposit() public ____ {\n    // 接收 ETH\n}",
+      "difficulty": "中级",
+      "explanation": "只有 payable 函数能接收 ETH；非 payable 函数收到附带 value 的调用时会 revert。",
+      "id": "ch3-kp2-q3",
+      "knowledgePoint": "ch3-kp2 函数可见性与状态可变性",
+      "options": [],
+      "question": "补全代码：要使函数能够接收以太币，应在可见性后添加哪个关键字？",
+      "type": "fill"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 3,
+      "code": "Token t = new Token();",
+      "difficulty": "中级",
+      "explanation": "new 后跟合约名及构造参数即可部署新实例，返回新合约的引用，可调用其公开函数。",
+      "id": "ch3-kp3-q2",
+      "knowledgePoint": "ch3-kp3 3.6 表达式和控制结构",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "使用 new 可以在合约内部创建另一个合约的新实例，例如 Token t = new Token();",
+      "type": "judgment"
+    },
+    {
+      "answer": "msg.sender",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "address caller = ____;",
+      "difficulty": "中级",
+      "explanation": "msg.sender 是当前调用的发起者地址，属于特殊全局变量，常用于鉴权和记账。",
+      "id": "ch3-kp3-q3",
+      "knowledgePoint": "ch3-kp3 3.6 表达式和控制结构",
+      "options": [],
+      "question": "补全代码：获取本次调用的发起者地址，应填入哪个特殊变量？",
+      "type": "fill"
+    },
+    {
+      "answer": "父函数加 virtual，子函数加 override",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "function foo() public virtual returns (uint) { return 1; }",
+      "difficulty": "中级",
+      "explanation": "0.8.x 中可被覆盖的函数须标 virtual，覆盖函数须标 override，否则编译报错。",
+      "id": "ch3-kp4-q2",
+      "knowledgePoint": "ch3-kp4 3.7 面向对象编程",
+      "options": [
+        "父函数加 virtual，子函数加 override",
+        "父函数加 override，子函数加 virtual",
+        "只需子函数加 override，父函数不用改",
+        "覆盖时函数名必须改名"
+      ],
+      "question": "子合约覆盖父合约的函数时，必须满足什么条件？",
+      "type": "choice"
+    },
+    {
+      "answer": "require 用于校验输入与外部条件，不满足时回退并退还剩余 gas",
+      "bugLines": [],
+      "chapter": 3,
+      "code": "require(amount > 0, \"amount must be positive\");",
+      "difficulty": "中级",
+      "explanation": "require / revert 失败会回退并退还剩余 gas；assert 失败消耗全部 gas，只用于内部不变量。",
+      "id": "ch3-kp5-q1",
+      "knowledgePoint": "ch3-kp5 3.8 错误与异常处理",
+      "options": [
+        "require 用于校验输入与外部条件，不满足时回退并退还剩余 gas",
+        "assert 失败时会退还剩余 gas，适合校验用户输入",
+        "require 失败会消耗全部 gas",
+        "revert 只能在 if 语句之外单独使用，不能带自定义错误"
+      ],
+      "question": "以下关于 require、revert 与 assert 的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 23 行",
+      "bugLines": [
+        23
+      ],
+      "chapter": 3,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract A {\n    function foo() public virtual returns (string memory) {\n        return \"A\";\n    }\n}\n\ncontract B is A {\n    function foo() public override returns (string memory) {\n        return \"B\";\n    }\n}\n\ncontract C is A {\n    function foo() public override returns (string memory) {\n        return \"C\";\n    }\n}\n\ncontract D is B, C {\n    function foo() public override returns (string memory) {\n        return \"D\";\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "多重继承中覆盖多个基合约的同名函数时，须写明全部基合约，如 override(B, C)，只写 override 会编译报错。",
+      "id": "ch3-kp4-q3",
+      "knowledgePoint": "ch3-kp4 3.7 面向对象编程",
+      "options": [],
+      "question": "以下代码无法通过编译，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 12 行",
+      "bugLines": [
+        12
+      ],
+      "chapter": 3,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Vault {\n    uint public total;\n\n    function add(uint x) internal {\n        total += x;\n    }\n\n    function deposit(uint x) public {\n        try add(x) {\n        } catch {\n            revert(\"failed\");\n        }\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "try / catch 只能用于外部函数调用或 new 创建合约，不能直接用于内部函数调用，内部调用失败无法被捕获。",
+      "id": "ch3-kp5-q2",
+      "knowledgePoint": "ch3-kp5 3.8 错误与异常处理",
+      "options": [],
+      "question": "以下代码无法通过编译，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 11 行",
+      "bugLines": [
+        11
+      ],
+      "chapter": 3,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Vault {\n    error InsufficientBalance(uint available, uint required);\n\n    uint public balance;\n\n    function withdraw(uint amount) public {\n        if (amount > balance) {\n            revert InsufficientBalance(balance);\n        }\n        balance -= amount;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "自定义错误声明了两个参数，revert 时只传了一个参数，参数数量不匹配导致编译报错，应传 (balance, amount)。",
+      "id": "ch3-kp5-q3",
+      "knowledgePoint": "ch3-kp5 3.8 错误与异常处理",
+      "options": [],
+      "question": "以下代码无法通过编译，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "外部账户由私钥控制，有余额但没有代码；合约账户有代码，由代码逻辑控制",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "外部账户靠私钥签名主动发起交易；合约账户无私钥，只能被动响应调用，两种账户都能持有 ETH。",
+      "id": "ch4-kp1-q1",
+      "knowledgePoint": "ch4-kp1 1.2.3–1.2.5 以太坊账户、交易与燃料",
+      "options": [
+        "外部账户由私钥控制，有余额但没有代码；合约账户有代码，由代码逻辑控制",
+        "外部账户也有代码，可以执行智能合约",
+        "合约账户由私钥控制，可以主动发起交易",
+        "外部账户没有余额，只有合约账户能持有以太币"
+      ],
+      "question": "关于以太坊账户的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 4,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "gasUsed 是实际消耗量，按 gasPrice 计费；交易预付的 gas 中未用完的部分会退回发送者。",
+      "id": "ch4-kp1-q2",
+      "knowledgePoint": "ch4-kp1 1.2.3–1.2.5 以太坊账户、交易与燃料",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "交易执行时实际消耗的 gas 费用 = gasUsed × gasPrice，多余预付的 gas 会退还。",
+      "type": "judgment"
+    },
+    {
+      "answer": "只有 address payable 才能调用 transfer、send 转账",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "address payable wallet = payable(user);",
+      "difficulty": "初级",
+      "explanation": "转账方法只属于 address payable；普通 address 须先用 payable() 显式转换后才能转账。",
+      "id": "ch4-kp2-q1",
+      "knowledgePoint": "ch4-kp2 3.4.4–3.4.5 地址型与合约型",
+      "options": [
+        "只有 address payable 才能调用 transfer、send 转账",
+        "address 可以直接调用 transfer 转账",
+        "address payable 不能接收以太币",
+        "address 与 address payable 可以随意隐式互转"
+      ],
+      "question": "关于 address 与 address payable 的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 4,
+      "code": "uint bal = address(this).balance;",
+      "difficulty": "初级",
+      "explanation": "address(this) 是合约自身地址，.balance 返回其 ETH 余额，单位为 wei。",
+      "id": "ch4-kp2-q2",
+      "knowledgePoint": "ch4-kp2 3.4.4–3.4.5 地址型与合约型",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "address(this).balance 可以查询当前合约持有的以太币余额。",
+      "type": "judgment"
+    },
+    {
+      "answer": "transfer 失败会 revert，send 失败返回 false，call 返回 (bool, bytes)",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "transfer 失败自动回退；send 失败只返回 false，须手动检查；call 返回成功标志与数据，gas 可指定。",
+      "id": "ch4-kp3-q1",
+      "knowledgePoint": "ch4-kp3 3.4.4/3.6.9 转账三方法与特殊变量",
+      "options": [
+        "transfer 失败会 revert，send 失败返回 false，call 返回 (bool, bytes)",
+        "transfer 失败返回 false，不会回退交易",
+        "send 失败会自动 revert",
+        "call 转账固定只给 2300 gas"
+      ],
+      "question": "关于 transfer、send、call 转账的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "函数签名 keccak256 哈希的前 4 个字节",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "bytes4(keccak256(\"transfer(address,uint256)\"))",
+      "difficulty": "初级",
+      "explanation": "选择器 = bytes4(keccak256(\"函数名(参数类型)\"))，即签名哈希的前 4 字节，用于识别调用哪个函数。",
+      "id": "ch4-kp4-q1",
+      "knowledgePoint": "ch4-kp4 4.2 函数选择器与 4.3 ABI 参数编码",
+      "options": [
+        "函数签名 keccak256 哈希的前 4 个字节",
+        "函数名的 keccak256 哈希的全部 32 个字节",
+        "函数签名的前 4 个字符",
+        "函数参数类型的 ABI 编码"
+      ],
+      "question": "函数选择器（function selector）是如何计算的？",
+      "type": "choice"
+    },
+    {
+      "answer": "nonce",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "nonce 保证同一账户交易的顺序、防止重放攻击，严格递增，跳号或重号的交易不会被正常执行。",
+      "id": "ch4-kp1-q3",
+      "knowledgePoint": "ch4-kp1 1.2.3–1.2.5 以太坊账户、交易与燃料",
+      "options": [],
+      "question": "填空：每笔交易都带有一个从发送账户计数、每次发送加 1 的字段是 ____。",
+      "type": "fill"
+    },
+    {
+      "answer": "payable",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "address user = 0x5B38Da6a701c568545dCfcB03FcB875f56beddC4;\naddress payable wallet = ____(user);",
+      "difficulty": "中级",
+      "explanation": "用 payable(address) 显式转换后才能调用 transfer / send / call 转账；反向转换是隐式的。",
+      "id": "ch4-kp2-q3",
+      "knowledgePoint": "ch4-kp2 3.4.4–3.4.5 地址型与合约型",
+      "options": [],
+      "question": "补全代码：将普通 address 转换为 address payable 的正确写法，横线处应填什么？",
+      "type": "fill"
+    },
+    {
+      "answer": "合约名本身就是一种类型，可作为状态变量或参数类型保存合约实例",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "Token token = Token(0x5B38Da6a701c568545dCfcB03FcB875f56beddC4);",
+      "difficulty": "中级",
+      "explanation": "合约类型变量持有实例引用，可调用其公开函数；底层是地址，但类型检查比 address 更严格。",
+      "id": "ch4-kp2-q4",
+      "knowledgePoint": "ch4-kp2 3.4.4–3.4.5 地址型与合约型",
+      "options": [
+        "合约名本身就是一种类型，可作为状态变量或参数类型保存合约实例",
+        "合约类型变量只能保存合约地址，不能调用其函数",
+        "合约类型与 address 完全相同，可以互换",
+        "合约实例一旦创建就不能再指向另一个同类型合约"
+      ],
+      "question": "以下关于合约类型的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 4,
+      "code": "require(msg.value >= 1 ether, \"insufficient payment\");",
+      "difficulty": "中级",
+      "explanation": "msg.value 是调用附带的 ETH 数额（wei）；非 payable 函数收到非零 msg.value 的调用会失败。",
+      "id": "ch4-kp3-q2",
+      "knowledgePoint": "ch4-kp3 3.4.4/3.6.9 转账三方法与特殊变量",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "msg.value 表示本次调用随消息附带的以太币数量，单位为 wei。",
+      "type": "judgment"
+    },
+    {
+      "answer": "receive()",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "____ external payable {\n    // 接收 ETH\n}",
+      "difficulty": "中级",
+      "explanation": "receive() external payable 专门处理空 calldata 的 ETH 转账；带数据的转账走 fallback 函数。",
+      "id": "ch4-kp3-q3",
+      "knowledgePoint": "ch4-kp3 3.4.4/3.6.9 转账三方法与特殊变量",
+      "options": [],
+      "question": "补全代码：合约要接收不带调用数据的纯 ETH 转账，应定义哪个特殊函数？",
+      "type": "fill"
+    },
+    {
+      "answer": "abi.encode 按 ABI 规范对参数编码，动态类型带偏移量与长度，解码时可用 abi.decode 还原",
+      "bugLines": [],
+      "chapter": 4,
+      "code": "bytes memory data = abi.encode(100, \"hello\");",
+      "difficulty": "中级",
+      "explanation": "abi.encode 产生标准 ABI 编码，可用 abi.decode 解码；encodePacked 是紧凑编码，不带长度信息。",
+      "id": "ch4-kp4-q2",
+      "knowledgePoint": "ch4-kp4 4.2 函数选择器与 4.3 ABI 参数编码",
+      "options": [
+        "abi.encode 按 ABI 规范对参数编码，动态类型带偏移量与长度，解码时可用 abi.decode 还原",
+        "abi.encode 与 abi.encodePacked 的编码结果完全相同",
+        "abi.encode 只能编码定长类型，不能编码字符串",
+        "abi.encode 的结果可直接用作函数选择器"
+      ],
+      "question": "关于 ABI 编码 abi.encode 的说法，正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 6 行",
+      "bugLines": [
+        6
+      ],
+      "chapter": 4,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract GasCheck {\n    function check() public view returns (uint) {\n        return msg.gas;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "msg.gas 在 Solidity 0.5.0 已移除，应使用 gasleft() 获取当前剩余 gas。",
+      "id": "ch4-kp1-q4",
+      "knowledgePoint": "ch4-kp1 1.2.3–1.2.5 以太坊账户、交易与燃料",
+      "options": [],
+      "question": "以下代码无法通过编译，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 13 行",
+      "bugLines": [
+        13
+      ],
+      "chapter": 4,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Bank {\n    mapping(address => uint) public balances;\n\n    function deposit() public payable {\n        balances[msg.sender] += msg.value;\n    }\n\n    function withdraw() public {\n        uint amount = balances[msg.sender];\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n        balances[msg.sender] = 0;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "先 call 转账、后清零余额，攻击合约可在 receive 中重入 withdraw 反复提款；应先清零余额再转账。",
+      "id": "ch4-kp3-q4",
+      "knowledgePoint": "ch4-kp3 3.4.4/3.6.9 转账三方法与特殊变量",
+      "options": [],
+      "question": "以下代码存在严重安全漏洞，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 6 行",
+      "bugLines": [
+        6
+      ],
+      "chapter": 4,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Caller {\n    function getSelector() public pure returns (bytes4) {\n        return bytes4(keccak256(\"transfer(address, uint256)\"));\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "函数签名字符串不能带空格，\"transfer(address, uint256)\" 的哈希与标准选择器不同，应写 \"transfer(address,uint256)\"。",
+      "id": "ch4-kp4-q3",
+      "knowledgePoint": "ch4-kp4 4.2 函数选择器与 4.3 ABI 参数编码",
+      "options": [],
+      "question": "以下代码计算出的选择器与标准 transfer 函数选择器不一致，请指出存在问题的行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "重入攻击，反复调用 withdraw 在余额清零前重复提款",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "DAO 的 withdraw 先对外转账、后更新余额，攻击合约在 receive 中反复重入，余额未清零前多次提款。",
+      "id": "ch5-kp1-q1",
+      "knowledgePoint": "ch5-kp1 6.1.1 重入攻击原理",
+      "options": [
+        "重入攻击，反复调用 withdraw 在余额清零前重复提款",
+        "整数溢出导致余额变为极大值",
+        "私钥泄露导致管理员权限被盗",
+        "预言机价格被操纵导致清算错误"
+      ],
+      "question": "2016 年 The DAO 事件中，攻击者利用的核心漏洞是什么？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "状态后更新留下时间窗口，外部合约的 fallback 或 receive 可在状态更新前再次进入原函数重复执行。",
+      "id": "ch5-kp1-q2",
+      "knowledgePoint": "ch5-kp1 6.1.1 重入攻击原理",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "重入攻击发生的关键条件是：合约在更新自身状态（如扣减余额）之前，就先进行了外部调用。",
+      "type": "judgment"
+    },
+    {
+      "answer": "检查（Checks）→ 生效（Effects）→ 交互（Interactions）",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "先校验条件，再更新状态，最后对外调用；状态已更新，重入时校验即失败。",
+      "id": "ch5-kp2-q1",
+      "knowledgePoint": "ch5-kp2 6.2.1 最低安全限度原则与 CEI 模式",
+      "options": [
+        "检查（Checks）→ 生效（Effects）→ 交互（Interactions）",
+        "交互 → 检查 → 生效",
+        "生效 → 交互 → 检查",
+        "检查 → 交互 → 生效"
+      ],
+      "question": "CEI 模式的正确顺序是什么？",
+      "type": "choice"
+    },
+    {
+      "answer": "0",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Vault {\n    mapping(address => uint256) public balances;\n    function withdraw() external {\n        uint256 amount = balances[msg.sender];\n        require(amount > 0, \"no balance\");\n        balances[msg.sender] = ____;\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n    }\n}",
+      "difficulty": "初级",
+      "explanation": "先把余额置 0 再转账，重入时 amount 为 0，require 失败，无法重复提款。",
+      "id": "ch5-kp2-q2",
+      "knowledgePoint": "ch5-kp2 6.2.1 最低安全限度原则与 CEI 模式",
+      "options": [],
+      "question": "在 withdraw 函数中，按 CEI 模式，应先将用户余额清零，再执行转账。请补全横线处的关键操作：balances[msg.sender] = ____；",
+      "type": "fill"
+    },
+    {
+      "answer": "用循环向大量地址逐个转账，其中一个失败就 revert 整个交易",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "循环中一次失败即回滚全部，攻击者故意让自己的收款失败即可阻塞所有人；应改用 pull 模式逐个取款。",
+      "id": "ch5-kp3-q1",
+      "knowledgePoint": "ch5-kp3 6.1.1 其他经典漏洞对照",
+      "options": [
+        "用循环向大量地址逐个转账，其中一个失败就 revert 整个交易",
+        "先更新状态再对外调用",
+        "给提款函数加 nonReentrant 修饰符",
+        "用 pull 模式让用户自己来取款"
+      ],
+      "question": "以下哪种写法最容易造成拒绝服务（DoS），让所有人都无法正常收款？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "工具只能发现已知模式，业务逻辑、经济模型等问题需人工审查；审计是降低风险，不是绝对安全保证。",
+      "id": "ch5-kp4-q1",
+      "knowledgePoint": "ch5-kp4 6.1.3 智能合约安全审计",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "安全审计只需用自动化工具扫描一次，报告没有高危问题就说明合约一定安全。",
+      "type": "judgment"
+    },
+    {
+      "answer": "先 call 转账，再把 balances[msg.sender] 置 0",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "先交互后生效，转账触发对方 receive 时余额仍未清零，可再次进入 withdraw 重复提款。",
+      "id": "ch5-kp1-q3",
+      "knowledgePoint": "ch5-kp1 6.1.1 重入攻击原理",
+      "options": [
+        "先 call 转账，再把 balances[msg.sender] 置 0",
+        "先把 balances[msg.sender] 置 0，再 call 转账",
+        "加 nonReentrant 修饰符，先更新余额再转账",
+        "先更新余额，再用 transfer 转账"
+      ],
+      "question": "以下哪个 withdraw 实现最容易被重入攻击？",
+      "type": "choice"
+    },
+    {
+      "answer": "_ENTERED",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "uint256 private constant _NOT_ENTERED = 1;\nuint256 private constant _ENTERED = 2;\nuint256 private _status;\nmodifier nonReentrant() {\n    require(_status != _ENTERED, \"ReentrancyGuard: reentrant call\");\n    _status = ____;\n    _;\n    _status = _NOT_ENTERED;\n}",
+      "difficulty": "中级",
+      "explanation": "进入时置为 _ENTERED，重入时 require 失败；函数结束恢复为 _NOT_ENTERED，允许下一次正常调用。",
+      "id": "ch5-kp2-q3",
+      "knowledgePoint": "ch5-kp2 6.2.1 最低安全限度原则与 CEI 模式",
+      "options": [],
+      "question": "OpenZeppelin 的 ReentrancyGuard 用状态变量防止重入。补全修饰符中进入函数时应设置的状态值：_status = ____；",
+      "type": "fill"
+    },
+    {
+      "answer": "攻击成功，因为 tx.origin 仍是受害用户本人，检查被绕过",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "tx.origin 穿透中间调用，始终是最初发起交易的用户；鉴权必须用 msg.sender，不能用 tx.origin。",
+      "id": "ch5-kp3-q2",
+      "knowledgePoint": "ch5-kp3 6.1.1 其他经典漏洞对照",
+      "options": [
+        "攻击成功，因为 tx.origin 仍是受害用户本人，检查被绕过",
+        "攻击失败，因为 msg.sender 是恶意合约",
+        "攻击失败，因为 tx.origin 是恶意合约",
+        "与 tx.origin 无关，取决于 gas 数量"
+      ],
+      "question": "攻击者诱导用户调用恶意合约，恶意合约再调用受害合约的提款函数；受害合约用 require(tx.origin == owner) 鉴权。结果会怎样？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 7 行",
+      "bugLines": [
+        7
+      ],
+      "chapter": 5,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Lottery {\n    uint256 public prize;\n\n    function draw() public returns (address) {\n        uint256 rand = uint256(keccak256(abi.encodePacked(block.timestamp, block.prevrandao)));\n        address winner = address(uint160(rand));\n        payable(winner).transfer(prize);\n        return winner;\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "block.timestamp 与 prevrandao 对验证者可预测、可小幅操纵，不能作随机数种子；应使用 Chainlink VRF 等可验证随机源。",
+      "id": "ch5-kp3-q3",
+      "knowledgePoint": "ch5-kp3 6.1.1 其他经典漏洞对照",
+      "options": [],
+      "question": "以下抽奖合约存在弱随机数漏洞。指出漏洞所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 9 行和第 11 行",
+      "bugLines": [
+        9,
+        11
+      ],
+      "chapter": 5,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Vault {\n    mapping(address => uint256) public balances;\n\n    function withdraw() public {\n        uint256 amount = balances[msg.sender];\n        require(amount > 0, \"no balance\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n        balances[msg.sender] = 0;\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "第 9 行先对外转账、第 11 行后清零余额；应调换顺序，先置零再转账，或加 nonReentrant。",
+      "id": "ch5-kp4-q2",
+      "knowledgePoint": "ch5-kp4 6.1.3 智能合约安全审计",
+      "options": [],
+      "question": "作为审计员，指出这段 withdraw 代码中导致重入的错误顺序所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "修复后重新审计复测，确认问题关闭再上线",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "高危须修复并复测验证；只备注或重扫不能消除风险，未关闭前不应部署主网。",
+      "id": "ch5-kp4-q3",
+      "knowledgePoint": "ch5-kp4 6.1.3 智能合约安全审计",
+      "options": [
+        "修复后重新审计复测，确认问题关闭再上线",
+        "直接上线，事后再修",
+        "只在文档里备注，不改代码",
+        "换一个审计工具再扫一遍即可"
+      ],
+      "question": "审计报告中发现重入高危问题后，规范的处理流程是什么？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 17 行和第 19 行",
+      "bugLines": [
+        17,
+        19
+      ],
+      "chapter": 5,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Bank {\n    mapping(address => uint256) public balances;\n\n    function withdraw() public {\n        uint256 amount = balances[msg.sender];\n        require(amount > 0, \"no balance\");\n        balances[msg.sender] = 0;\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n    }\n\n    function emergencyWithdraw() public {\n        uint256 amount = balances[msg.sender];\n        require(amount > 0, \"no balance\");\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n        balances[msg.sender] = 0;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "emergencyWithdraw 先转账后清零，且与 withdraw 共享 balances；单修 withdraw 不够，须全加锁或统一 CEI。",
+      "id": "ch5-kp1-q4",
+      "knowledgePoint": "ch5-kp1 6.1.1 重入攻击原理",
+      "options": [],
+      "question": "withdraw 已按 CEI 修复，但另一函数仍共享同一余额状态，存在跨函数重入漏洞。指出漏洞所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "跨函数",
+      "bugLines": [],
+      "chapter": 5,
+      "code": "// withdraw() 已按 CEI 先清零再转账\n// 但 transfer() 在 withdraw 对外调用期间仍能读到旧状态\n// 这种攻击叫 ____ 重入",
+      "difficulty": "高级",
+      "explanation": "CEI 只保证本函数内状态先更新；共享同一状态的其他函数仍可能在外部调用间隙被重入，需加 nonReentrant 全面防护。",
+      "id": "ch5-kp2-q4",
+      "knowledgePoint": "ch5-kp2 6.2.1 最低安全限度原则与 CEI 模式",
+      "options": [],
+      "question": "只用 CEI 不能完全防住哪种重入？补全：CEI 防不住 ____ 重入，需配合重入锁。",
+      "type": "fill"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 5,
+      "code": "",
+      "difficulty": "高级",
+      "explanation": "验证者可在小范围内调整时间戳；对时间敏感的关键逻辑不能完全依赖它，须留安全余量或用区块高度辅助。",
+      "id": "ch5-kp3-q4",
+      "knowledgePoint": "ch5-kp3 6.1.1 其他经典漏洞对照",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "用 block.timestamp 判断抽奖开奖时间是否已到是安全的，因为验证者无法操纵时间戳。",
+      "type": "judgment"
+    },
+    {
+      "answer": "modifier onlyOwner() { require(msg.sender == owner, \"not owner\"); _; }",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "修饰符须先校验，再用占位符 _; 执行函数体；缺 _; 则函数体永远不执行，校验放 _; 后则先执行后校验。",
+      "id": "ch6-kp1-q1",
+      "knowledgePoint": "ch6-kp1 3.3.6 函数修饰符",
+      "options": [
+        "modifier onlyOwner() { require(msg.sender == owner, \"not owner\"); _; }",
+        "modifier onlyOwner() { _; require(msg.sender == owner, \"not owner\"); }",
+        "function onlyOwner() { require(tx.origin == owner, \"not owner\"); }",
+        "modifier onlyOwner() { require(msg.sender == owner, \"not owner\"); }"
+      ],
+      "question": "自定义修饰符 onlyOwner 的正确写法是哪一个？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "_; 是占位符，修饰符在它之前做前置检查、之后做后置处理；没有它函数体不会执行。",
+      "id": "ch6-kp1-q2",
+      "knowledgePoint": "ch6-kp1 3.3.6 函数修饰符",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "修饰符中的 _; 表示“在此处执行被修饰的函数体”。",
+      "type": "judgment"
+    },
+    {
+      "answer": "onlyOwner",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "Ownable 提供 owner() 与 onlyOwner；onlyRole 属于 AccessControl，nonReentrant 防重入，与权限无关。",
+      "id": "ch6-kp2-q1",
+      "knowledgePoint": "ch6-kp2 7.4.3 OpenZeppelin Contracts",
+      "options": [
+        "onlyOwner",
+        "onlyAdmin",
+        "onlyRole(DEFAULT_ADMIN_ROLE)",
+        "nonReentrant"
+      ],
+      "question": "使用 OpenZeppelin Ownable 时，只有合约 owner 能调用的函数应加哪个修饰符？",
+      "type": "choice"
+    },
+    {
+      "answer": "transferOwnership",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "function changeOwner(address newOwner) public onlyOwner {\n    ____(newOwner);\n}",
+      "difficulty": "初级",
+      "explanation": "transferOwnership(newOwner) 将 owner 改为新地址并触发 OwnershipTransferred 事件；须由当前 owner 调用。",
+      "id": "ch6-kp2-q2",
+      "knowledgePoint": "ch6-kp2 7.4.3 OpenZeppelin Contracts",
+      "options": [],
+      "question": "Ownable 合约中，转移所有权的函数是 ____（填函数名）。",
+      "type": "fill"
+    },
+    {
+      "answer": "每个角色只拥有完成其职责所必需的最小权限",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "最小权限缩小被盗用或误操作的影响面；多余权限是风险源，应按职责拆分角色。",
+      "id": "ch6-kp3-q1",
+      "knowledgePoint": "ch6-kp3 6.2.1 最低安全限度原则与权限设计",
+      "options": [
+        "每个角色只拥有完成其职责所必需的最小权限",
+        "所有用户都应拥有管理员权限以便灵活操作",
+        "权限越大越安全",
+        "权限设计越复杂越好"
+      ],
+      "question": "最低安全限度原则在权限设计中的含义是什么？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "缺失修饰符等于公开管理权限，攻击者可直接调用敏感函数转移资金或篡改状态。",
+      "id": "ch6-kp4-q1",
+      "knowledgePoint": "ch6-kp4 6.1.1 常见权限漏洞",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "关键函数（如提款、升级）忘记加 onlyOwner 等权限修饰符，任何人都能调用，属于高危权限漏洞。",
+      "type": "judgment"
+    },
+    {
+      "answer": "按声明顺序从左到右依次执行检查",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "修饰符按声明顺序嵌套执行，先声明的先检查；顺序影响 gas 与报错，应把最可能失败的检查放前面。",
+      "id": "ch6-kp1-q3",
+      "knowledgePoint": "ch6-kp1 3.3.6 函数修饰符",
+      "options": [
+        "按声明顺序从左到右依次执行检查",
+        "按声明顺序从右到左依次执行检查",
+        "两个修饰符同时执行",
+        "随机执行"
+      ],
+      "question": "函数同时加了 onlyOwner 和 whenNotPaused 两个修饰符，执行顺序是怎样的？",
+      "type": "choice"
+    },
+    {
+      "answer": "grantRole",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "bytes32 public constant MINTER_ROLE = keccak256(\"MINTER_ROLE\");\nfunction addMinter(address account) public onlyRole(DEFAULT_ADMIN_ROLE) {\n    ____(MINTER_ROLE, account);\n}",
+      "difficulty": "中级",
+      "explanation": "grantRole(role, account) 由 DEFAULT_ADMIN_ROLE 授予角色；对应 revokeRole 撤销，hasRole 查询。",
+      "id": "ch6-kp2-q3",
+      "knowledgePoint": "ch6-kp2 7.4.3 OpenZeppelin Contracts",
+      "options": [],
+      "question": "用 AccessControl 授予某地址 MINTER_ROLE，应调用 ____（填函数名，需先由管理员调用）。",
+      "type": "fill"
+    },
+    {
+      "answer": "铸币、暂停、升级分属不同角色，互不兼任关键操作",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "关键权限分属不同角色，单点失守不致全盘失控；一人全权违背最小权限与职责分离。",
+      "id": "ch6-kp3-q2",
+      "knowledgePoint": "ch6-kp3 6.2.1 最低安全限度原则与权限设计",
+      "options": [
+        "铸币、暂停、升级分属不同角色，互不兼任关键操作",
+        "一个管理员地址拥有铸币、暂停、升级全部权限",
+        "所有权限都交给 owner 一人",
+        "把管理员私钥写在合约代码里"
+      ],
+      "question": "以下哪种设计最符合“角色分离”？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 7 行",
+      "bugLines": [
+        7
+      ],
+      "chapter": 6,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Token {\n    mapping(address => uint256) public balanceOf;\n    uint256 public totalSupply;\n\n    function mint(address to, uint256 amount) public {\n        balanceOf[to] += amount;\n        totalSupply += amount;\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "增发权是最敏感权限之一，必须限定角色并设上限；此处完全开放，等于把最高权限给了所有人。",
+      "id": "ch6-kp3-q3",
+      "knowledgePoint": "ch6-kp3 6.2.1 最低安全限度原则与权限设计",
+      "options": [],
+      "question": "从最小权限原则看，这段代币合约的增发函数存在什么问题？指出问题所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 11 行",
+      "bugLines": [
+        11
+      ],
+      "chapter": 6,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Wallet {\n    address public owner;\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function withdraw() public {\n        require(tx.origin == owner, \"not owner\");\n        (bool ok, ) = payable(msg.sender).call{value: address(this).balance}(\"\");\n        require(ok, \"transfer failed\");\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "tx.origin 是最初发起交易的用户，攻击者诱导用户调用恶意合约即可绕过；鉴权必须用 msg.sender。",
+      "id": "ch6-kp4-q2",
+      "knowledgePoint": "ch6-kp4 6.1.1 常见权限漏洞",
+      "options": [],
+      "question": "以下提款函数用 tx.origin 做鉴权，存在钓鱼绕过漏洞。指出漏洞所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "owner 仍为 address(0)，任何人可抢先调用 initialize 成为 owner",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "代理模式不用构造函数初始化，initialize 未调用则 owner 为零地址；攻击者可抢跑调用 initialize 夺取权限，须部署后立即初始化并禁用。",
+      "id": "ch6-kp4-q3",
+      "knowledgePoint": "ch6-kp4 6.1.1 常见权限漏洞",
+      "options": [
+        "owner 仍为 address(0)，任何人可抢先调用 initialize 成为 owner",
+        "合约自动把部署者设为 owner",
+        "合约无法部署",
+        "owner 默认为代理合约地址，仍然安全"
+      ],
+      "question": "可升级合约（代理模式）中，owner 在 initialize 函数里赋值，但部署后忘记调用 initialize，会发生什么？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 15 行",
+      "bugLines": [
+        15
+      ],
+      "chapter": 6,
+      "code": "pragma solidity ^0.8.0;\n\ncontract Vault {\n    address public owner;\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    modifier onlyOwner() {\n        require(msg.sender == owner, \"not owner\");\n        _;\n    }\n\n    function setOwner(address newOwner) public {\n        owner = newOwner;\n    }\n\n    function withdraw() public onlyOwner {\n        payable(msg.sender).transfer(address(this).balance);\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "setOwner 未加 onlyOwner，任何人调用即可改 owner，再调 withdraw 提走资金；修饰符定义了不等于用上了，须逐个敏感函数核对。",
+      "id": "ch6-kp1-q4",
+      "knowledgePoint": "ch6-kp1 3.3.6 函数修饰符",
+      "options": [],
+      "question": "onlyOwner 修饰符已定义，但哪个函数漏加了它，导致任何人都能夺取所有权？指出所在行。",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "setRoleAdmin",
+      "bugLines": [],
+      "chapter": 6,
+      "code": "function changeMinterAdmin(bytes32 newAdminRole) public onlyRole(DEFAULT_ADMIN_ROLE) {\n    ____(MINTER_ROLE, newAdminRole);\n}",
+      "difficulty": "高级",
+      "explanation": "setRoleAdmin(role, adminRole) 指定某角色的管理员角色；默认所有角色的管理员都是 DEFAULT_ADMIN_ROLE。",
+      "id": "ch6-kp2-q4",
+      "knowledgePoint": "ch6-kp2 7.4.3 OpenZeppelin Contracts",
+      "options": [],
+      "question": "在 AccessControl 中，若想把 MINTER_ROLE 的管理权从默认管理员移交给另一个角色，应调用 ____（填函数名）。",
+      "type": "fill"
+    },
+    {
+      "answer": false,
+      "bugLines": [],
+      "chapter": 6,
+      "code": "",
+      "difficulty": "高级",
+      "explanation": "多签只降低单私钥风险，角色仍未分离；铸币、暂停、升级应分属不同角色，Defender 多签提案也只是执行方式，不能替代职责分离。",
+      "id": "ch6-kp3-q4",
+      "knowledgePoint": "ch6-kp3 6.2.1 最低安全限度原则与权限设计",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "把所有关键操作（铸币、暂停、升级）都交给同一个多签地址，就完全符合最小权限与角色分离的要求。",
+      "type": "judgment"
+    },
+    {
+      "answer": "0 ~ 255",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "uint8 是 8 位无符号整数，最小 0，最大 2^8-1=255。",
+      "id": "ch7-kp1-q1",
+      "knowledgePoint": "ch7-kp1 3.4.3 值类型：整型",
+      "options": [
+        "0 ~ 255",
+        "-128 ~ 127",
+        "0 ~ 256",
+        "-255 ~ 255"
+      ],
+      "question": "uint8 类型的取值范围是？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "chapter": 7,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "int 是有符号整型，int256 范围是 -2^255 ~ 2^255-1，可以存负数。",
+      "id": "ch7-kp1-q2",
+      "knowledgePoint": "ch7-kp1 3.4.3 值类型：整型",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "int256 类型的变量可以存储负数。",
+      "type": "judgment"
+    },
+    {
+      "answer": "交易 revert，抛出 Panic 错误",
+      "chapter": 7,
+      "code": "uint8 x = 255;\nx += 1; // 0.8.x 下 revert",
+      "difficulty": "初级",
+      "explanation": "0.8.x 默认内置溢出检查，溢出直接 revert，错误码为 Panic(0x11)。",
+      "id": "ch7-kp2-q1",
+      "knowledgePoint": "ch7-kp2 6.1.1 整数溢出/下溢与 3.8.2 Panic",
+      "options": [
+        "回绕变成 0",
+        "交易 revert，抛出 Panic 错误",
+        "变成 256",
+        "编译报错"
+      ],
+      "question": "在 Solidity 0.8.x 中，uint8 变量取最大值 255 后再加 1，不用 unchecked 时会发生什么？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "chapter": 7,
+      "code": "unchecked { x += 1; }",
+      "difficulty": "初级",
+      "explanation": "正相反：unchecked 会关闭块内的溢出/下溢检查，溢出时静默回绕，用它是为了省 gas，须自行保证安全。",
+      "id": "ch7-kp2-q2",
+      "knowledgePoint": "ch7-kp2 6.1.1 整数溢出/下溢与 3.8.2 Panic",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "unchecked 代码块会让 0.8.x 的溢出检查更严格。",
+      "type": "judgment"
+    },
+    {
+      "answer": "合约部署后代码不可修改，漏洞无法直接修复",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "链上代码不可篡改，发现漏洞或要加功能时，只能通过代理指向新逻辑合约来实现升级。",
+      "id": "ch7-kp3-q1",
+      "knowledgePoint": "ch7-kp3 7.6.1–7.6.2 可升级合约的必要性及结构",
+      "options": [
+        "合约部署后代码不可修改，漏洞无法直接修复",
+        "合约部署太贵",
+        "合约运行太慢",
+        "Solidity 版本太多"
+      ],
+      "question": "下列哪项是需要可升级合约的根本原因？",
+      "type": "choice"
+    },
+    {
+      "answer": "delegatecall",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "delegatecall 执行目标代码但用调用者（代理）的存储、msg.sender 和 msg.value，这正是代理模式的基础。",
+      "id": "ch7-kp3-q2",
+      "knowledgePoint": "ch7-kp3 7.6.1–7.6.2 可升级合约的必要性及结构",
+      "options": [],
+      "question": "代理合约使用 ____ 把调用转发给逻辑合约，并在代理合约的存储上下文中执行逻辑代码。",
+      "type": "fill"
+    },
+    {
+      "answer": "-128",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "int8 是 8 位有符号整数，范围 -128 ~ 127，最小值 -2^7=-128。",
+      "id": "ch7-kp1-q3",
+      "knowledgePoint": "ch7-kp1 3.4.3 值类型：整型",
+      "options": [],
+      "question": "int8 类型的最小值是____。",
+      "type": "fill"
+    },
+    {
+      "answer": "0",
+      "chapter": 7,
+      "code": "unchecked { uint8 y = 255 + 1; } // y == 0",
+      "difficulty": "中级",
+      "explanation": "unchecked 关闭溢出检查，255+1 回绕到 0，恢复 0.8 之前版本的旧行为。",
+      "id": "ch7-kp2-q3",
+      "knowledgePoint": "ch7-kp2 6.1.1 整数溢出/下溢与 3.8.2 Panic",
+      "options": [],
+      "question": "在 unchecked 块中，uint8(255) + 1 的结果是____。",
+      "type": "fill"
+    },
+    {
+      "answer": "代码在代理合约的存储上执行，msg.sender 保持不变",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "delegatecall 只借用逻辑合约的代码，状态读写都在代理合约的存储里，调用者身份也不变。",
+      "id": "ch7-kp3-q3",
+      "knowledgePoint": "ch7-kp3 7.6.1–7.6.2 可升级合约的必要性及结构",
+      "options": [
+        "代码在逻辑合约的存储上执行",
+        "代码在代理合约的存储上执行，msg.sender 保持不变",
+        "msg.sender 会变成逻辑合约地址",
+        "每次调用都会新建一份存储"
+      ],
+      "question": "代理合约通过 delegatecall 调用逻辑合约时，下列说法正确的是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 7 行",
+      "bugLines": [
+        7
+      ],
+      "chapter": 7,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Proxy {\n    address public implementation;\n\n    function upgrade(address newImpl) public {\n        implementation = newImpl;\n    }\n\n    fallback() external payable {\n        (bool ok, ) = implementation.delegatecall(msg.data);\n        require(ok, \"call failed\");\n    }\n}",
+      "difficulty": "中级",
+      "explanation": "upgrade 没有任何权限控制，任何人都能把 implementation 换成恶意合约，再借 delegatecall 操纵代理合约的全部存储和资金。",
+      "id": "ch7-kp3-q4",
+      "knowledgePoint": "ch7-kp3 7.6.1–7.6.2 可升级合约的必要性及结构",
+      "options": [],
+      "question": "以下代理合约存在严重安全问题，漏洞在哪一行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "UUPS 把升级函数放在逻辑合约里，透明代理把升级管理放在代理合约中",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "UUPS 的 upgradeTo 写在逻辑合约里，代理只转发；透明代理由代理合约的 admin 调用升级，普通用户调用会被转发到逻辑合约。",
+      "id": "ch7-kp4-q1",
+      "knowledgePoint": "ch7-kp4 7.6.3–7.6.4 可升级合约标准与实例",
+      "options": [
+        "UUPS 把升级函数放在逻辑合约里，透明代理把升级管理放在代理合约中",
+        "透明代理把升级函数放在逻辑合约里，UUPS 放在代理合约中",
+        "UUPS 升级时不需要部署新逻辑合约",
+        "透明代理不支持 delegatecall"
+      ],
+      "question": "透明代理（Transparent Proxy）与 UUPS 的主要区别是？",
+      "type": "choice"
+    },
+    {
+      "answer": false,
+      "chapter": 7,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "构造函数只在逻辑合约部署时执行一次，状态写在逻辑合约自己的存储里，代理读不到；要用 initializer 修饰的初始化函数代替。",
+      "id": "ch7-kp4-q2",
+      "knowledgePoint": "ch7-kp4 7.6.3–7.6.4 可升级合约标准与实例",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "可升级合约可以直接用构造函数初始化代理合约里的状态变量。",
+      "type": "judgment"
+    },
+    {
+      "answer": "第 6 行",
+      "bugLines": [
+        6
+      ],
+      "chapter": 7,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Truncate {\n    function toSmall(uint256 x) public pure returns (uint8) {\n        return uint8(x);\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "uint8(x) 是显式窄化转换，0.8.x 也不检查溢出，300 的高位被截断只剩 44，应先校验 x <= 255 再转换。",
+      "id": "ch7-kp1-q4",
+      "knowledgePoint": "ch7-kp1 3.4.3 值类型：整型",
+      "options": [],
+      "question": "用户存入 300 个代币，toSmall(300) 却返回了 44。漏洞在哪一行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "0x11",
+      "chapter": 7,
+      "code": "",
+      "difficulty": "高级",
+      "explanation": "Panic(0x11) 是算术溢出/下溢；0x01 是 assert 失败，0x12 是除零，0x32 是数组越界。",
+      "id": "ch7-kp2-q4",
+      "knowledgePoint": "ch7-kp2 6.1.1 整数溢出/下溢与 3.8.2 Panic",
+      "options": [
+        "0x01",
+        "0x11",
+        "0x12",
+        "0x32"
+      ],
+      "question": "Solidity 0.8.x 中，算术运算溢出/下溢触发的 Panic 错误码是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 5 行",
+      "bugLines": [
+        5
+      ],
+      "chapter": 7,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract LogicV2 {\n    uint256 public newFeature;\n    address public owner;\n    uint256 public totalSupply;\n\n    function initialize(address _owner) public {\n        owner = _owner;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "V2 在原有变量之前插入 newFeature，owner 从 slot 0 被挤到 slot 1，代理旧存储被错位解读；升级只能在原有变量之后追加。",
+      "id": "ch7-kp4-q3",
+      "knowledgePoint": "ch7-kp4 7.6.3–7.6.4 可升级合约标准与实例",
+      "options": [],
+      "question": "LogicV1 的状态变量顺序是 owner、totalSupply。升级到 LogicV2 后，owner 读到的值错了。漏洞在哪一行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "先对外转账，再更新用户余额",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "先交互、后生效：攻击合约在收到 ETH 后回调 withdraw，余额还没清零就能反复提现。",
+      "id": "ch8-kp1-q1",
+      "knowledgePoint": "ch8-kp1 6.1.2 已知 Solidity 安全漏洞列表",
+      "options": [
+        "先对外转账，再更新用户余额",
+        "先更新余额，再对外转账",
+        "转账前检查余额是否充足",
+        "使用 onlyOwner 限制提现"
+      ],
+      "question": "下列哪段代码最符合重入攻击的特征？",
+      "type": "choice"
+    },
+    {
+      "answer": true,
+      "chapter": 8,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "不理解业务就看不出逻辑漏洞；审计是先建模、再审查，最后才用工具扫、复测并写报告。",
+      "id": "ch8-kp2-q1",
+      "knowledgePoint": "ch8-kp2 6.1.3 智能合约安全审计",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "做安全审计时，应该先通读业务逻辑、理清资金流向，再逐项对照检查清单审查代码。",
+      "type": "judgment"
+    },
+    {
+      "answer": "静态分析工具，扫描源码发现常见漏洞模式",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "初级",
+      "explanation": "Slither 是 Trail of Bits 的静态分析器，直接分析 Solidity 源码或 AST，快速发现重入、未检查返回值等问题。",
+      "id": "ch8-kp3-q1",
+      "knowledgePoint": "ch8-kp3 6.3 审计工具",
+      "options": [
+        "静态分析工具，扫描源码发现常见漏洞模式",
+        "符号执行工具",
+        "模糊测试工具",
+        "区块链节点客户端"
+      ],
+      "question": "Slither 是哪类审计工具？",
+      "type": "choice"
+    },
+    {
+      "answer": "用 block.timestamp 或 blockhash 作随机数种子",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "区块时间戳和哈希可被出块者小幅操纵或提前预知，不能作不可预测的随机源。",
+      "id": "ch8-kp1-q2",
+      "knowledgePoint": "ch8-kp1 6.1.2 已知 Solidity 安全漏洞列表",
+      "options": [
+        "用 block.timestamp 或 blockhash 作随机数种子",
+        "用 Chainlink VRF 获取随机数",
+        "用 commit-reveal 两阶段提交",
+        "不使用链上随机数"
+      ],
+      "question": "下列哪种做法最容易产生可被操纵的随机数漏洞？",
+      "type": "choice"
+    },
+    {
+      "answer": "需求与文档梳理 → 威胁建模 → 人工代码审查 → 自动化工具扫描 → 复测验证 → 出具报告",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "审计先理解业务与威胁，再人工审查为主、工具为辅，发现问题复测确认后才写报告定级。",
+      "id": "ch8-kp2-q2",
+      "knowledgePoint": "ch8-kp2 6.1.3 智能合约安全审计",
+      "options": [
+        "需求与文档梳理 → 威胁建模 → 人工代码审查 → 自动化工具扫描 → 复测验证 → 出具报告",
+        "自动化工具扫描 → 直接改代码 → 出具报告",
+        "人工审查 → 上线 → 再审计",
+        "出具报告 → 人工审查 → 复测验证"
+      ],
+      "question": "一份规范的智能合约审计流程，正确的顺序是？",
+      "type": "choice"
+    },
+    {
+      "answer": "严重",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "常见分级为严重/高危/中危/低危/建议，严重（Critical）指可直接导致资金损失或合约失控的漏洞。",
+      "id": "ch8-kp2-q3",
+      "knowledgePoint": "ch8-kp2 6.1.3 智能合约安全审计",
+      "options": [],
+      "question": "审计报告通常按危害把漏洞分级，最高一级是____级。",
+      "type": "fill"
+    },
+    {
+      "answer": "符号执行",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "Mythril 用符号执行探索合约的执行路径，结合 SMT 求解器判断能否到达危险状态，还会做污点分析。",
+      "id": "ch8-kp3-q2",
+      "knowledgePoint": "ch8-kp3 6.3 审计工具",
+      "options": [],
+      "question": "Mythril 主要通过____分析，在执行路径上求解约束条件来发现漏洞。",
+      "type": "fill"
+    },
+    {
+      "answer": false,
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "ERC20 标准要求余额不足时抛出异常；OpenZeppelin 等主流实现也是 revert，只返回 false 会让调用方误以为转账成功。",
+      "id": "ch8-kp4-q1",
+      "knowledgePoint": "ch8-kp4 7.1–7.3 ERC 标准综合",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "question": "按 ERC20 标准，transfer 在余额不足时只需返回 false，不用 revert。",
+      "type": "judgment"
+    },
+    {
+      "answer": "用 safeTransferFrom，它会检查接收方是否实现 onERC721Received",
+      "chapter": 8,
+      "code": "",
+      "difficulty": "中级",
+      "explanation": "safeTransferFrom 会回调接收方的 onERC721Received，未实现的合约会 revert，避免 NFT 被锁死在无法取出的地址里。",
+      "id": "ch8-kp4-q2",
+      "knowledgePoint": "ch8-kp4 7.1–7.3 ERC 标准综合",
+      "options": [
+        "用 transferFrom 直接转账",
+        "用 safeTransferFrom，它会检查接收方是否实现 onERC721Received",
+        "先 approve 再让对方自己取",
+        "直接用 transfer 转账"
+      ],
+      "question": "要把 NFT 转给一个合约地址，最安全的做法是？",
+      "type": "choice"
+    },
+    {
+      "answer": "第 13 行、第 15 行",
+      "bugLines": [
+        13,
+        15
+      ],
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Vault {\n    mapping(address => uint256) public balances;\n\n    function deposit() public payable {\n        balances[msg.sender] += msg.value;\n    }\n\n    function withdraw() public {\n        uint256 amount = balances[msg.sender];\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"failed\");\n        balances[msg.sender] = 0;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "withdraw 先对外转账、后把余额清零，攻击合约可在回调里反复提现；应先清零（CEI）或加 ReentrancyGuard。",
+      "id": "ch8-kp1-q3",
+      "knowledgePoint": "ch8-kp1 6.1.2 已知 Solidity 安全漏洞列表",
+      "options": [],
+      "question": "以下 Vault 合约存在重入漏洞，漏洞在哪几行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 8 行",
+      "bugLines": [
+        8
+      ],
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Pay {\n    receive() external payable {}\n\n    function pay(address to, uint256 amount) public {\n        to.call{value: amount}(\"\");\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "call 的返回值没有检查，转账失败会静默通过，用户以为付款成功；应检查 ok 或改用高层调用。",
+      "id": "ch8-kp3-q3",
+      "knowledgePoint": "ch8-kp3 6.3 审计工具",
+      "options": [],
+      "question": "Slither 扫描以下合约会报 unchecked-low-level-call，问题在哪一行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 8 行",
+      "bugLines": [
+        8
+      ],
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract MyToken {\n    mapping(address => uint256) public balanceOf;\n    mapping(address => mapping(address => uint256)) public allowance;\n\n    function transferFrom(address from, address to, uint256 amount) public returns (bool) {\n        balanceOf[from] -= amount;\n        balanceOf[to] += amount;\n        return true;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "函数完全没有检查 allowance 和调用者授权，任何人都能转走任意地址的代币；必须先校验 allowance[from][msg.sender] 并扣减。",
+      "id": "ch8-kp4-q3",
+      "knowledgePoint": "ch8-kp4 7.1–7.3 ERC 标准综合",
+      "options": [],
+      "question": "以下自定义 ERC20 风格的 transferFrom 有致命缺陷，问题在哪一行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "msg.sender",
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Wallet {\n    address public owner;\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function withdraw() public {\n        require(tx.origin == owner, \"not owner\");\n        payable(owner).transfer(address(this).balance);\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "tx.origin 是交易的最初发起人，攻击者可诱导 owner 调用恶意合约来借用其身份；鉴权必须用直接调用者 msg.sender。",
+      "id": "ch8-kp5-q1",
+      "knowledgePoint": "ch8-kp5 综合审计实战",
+      "options": [],
+      "question": "以下合约第 12 行用 tx.origin 做鉴权是错误做法，应改用____。",
+      "type": "fill"
+    },
+    {
+      "answer": "第 15 行、第 20 行",
+      "bugLines": [
+        15,
+        20
+      ],
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Shop {\n    mapping(address => uint256) public credits;\n    uint256 public price = 1 ether;\n\n    function buy() public payable {\n        require(msg.value >= price, \"not enough\");\n        credits[msg.sender] += 1;\n    }\n\n    function refund() public {\n        uint256 amount = credits[msg.sender] * price;\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"failed\");\n        credits[msg.sender] = 0;\n    }\n\n    function setPrice(uint256 p) public {\n        price = p;\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "refund 先转账后清零，可重入反复退款；setPrice 没有任何权限控制，任何人能把价格改成 0 白嫖商品。",
+      "id": "ch8-kp5-q2",
+      "knowledgePoint": "ch8-kp5 综合审计实战",
+      "options": [],
+      "question": "以下 Shop 合约共有 2 个漏洞，分别在哪几行？",
+      "type": "spot-bug"
+    },
+    {
+      "answer": "第 13 行、第 25 行",
+      "bugLines": [
+        13,
+        25
+      ],
+      "chapter": 8,
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Pool {\n    mapping(address => uint256) public balances;\n    address public owner;\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function deposit() public payable {\n        unchecked {\n            balances[msg.sender] += msg.value;\n        }\n    }\n\n    function withdraw(uint256 amount) public {\n        require(balances[msg.sender] >= amount, \"insufficient\");\n        balances[msg.sender] -= amount;\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"failed\");\n    }\n\n    function emergency(address target, bytes calldata data) public {\n        (bool ok, ) = target.delegatecall(data);\n        require(ok, \"failed\");\n    }\n}",
+      "difficulty": "高级",
+      "explanation": "deposit 用 unchecked 累加余额，绕过了 0.8.x 的溢出检查；emergency 没有权限控制且 delegatecall 任意目标，攻击者可任意改写存储、取走资金。",
+      "id": "ch8-kp5-q3",
+      "knowledgePoint": "ch8-kp5 综合审计实战",
+      "options": [],
+      "question": "以下 Pool 合约共有 2 个漏洞，分别在哪几行？",
+      "type": "spot-bug"
+    }
+  ]
+}

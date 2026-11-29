@@ -1,0 +1,22 @@
+# Qoder Sites local descriptor
+*.qoder.site
+
+# Build output
+dist/
+
+# Local development notes
+DEVELOPMENT.md
+知识点结构.md
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
