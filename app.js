@@ -822,7 +822,7 @@ function renderGenerator() {
     ${renderLearningDiagnosis()}
     <div class="generator-layout">
       <section class="panel generator-settings"><div class="panel-heading"><div><h2>API 与出题条件</h2><p class="browser-subtitle">兼容 OpenAI Chat Completions 格式；浏览器直连可能受 CORS 限制。</p></div><span class="tag">LOCAL KEY</span></div><div class="panel-body">
-        <div class="field"><label for="generator-key">API Key</label><input id="generator-key" type="password" data-generator-setting="apiKey" value="${escapeHtml(settings.apiKey)}" placeholder="sk-..." autocomplete="off"></div>
+        <div class="field"><label for="generator-key">API Key</label><div class="password-field"><input id="generator-key" type="password" data-generator-setting="apiKey" value="${escapeHtml(settings.apiKey)}" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-describedby="generator-key-help"><button class="password-toggle" type="button" data-action="toggle-api-key" aria-controls="generator-key" aria-pressed="false" aria-label="显示 API Key">显示</button></div><p class="field-help" id="generator-key-help">仅保存在当前浏览器，不会上传到本站服务器；请勿分享给他人。</p></div>
         <div class="field"><label for="generator-endpoint">API 服务地址</label><input id="generator-endpoint" type="url" data-generator-setting="endpoint" value="${escapeHtml(settings.endpoint)}" placeholder="https://api.openai.com/v1/chat/completions"></div>
         <div class="field"><label for="generator-model">模型名称</label><input id="generator-model" data-generator-setting="model" value="${escapeHtml(settings.model)}" placeholder="例如：gpt-4o-mini"></div>
         <div class="generator-field-group"><label>章节（可多选）</label><div class="checkbox-grid">${state.chapters.map((chapter) => `<label class="check-item"><input type="checkbox" data-generator-selection="chapterIds" value="${chapter.id}"${checked(selection.chapterIds, chapter.id)}><span>第 ${chapter.id} 章 ${chapter.title.replace('Boss 关：', '')}</span></label>`).join('')}</div></div>
@@ -841,7 +841,12 @@ function renderGenerator() {
 function renderAuditCode(auditCase, selected, result) {
   return `<pre class="code-block selectable-code"><code>${auditCase.code.split('\n').map((line, index) => {
     const lineNumber = index + 1;
-    const classes = [selected.includes(lineNumber) ? 'marked' : '', result && auditCase.bugLines.includes(lineNumber) ? 'bug-line' : ''].filter(Boolean).join(' ');
+    const classes = [
+      selected.includes(lineNumber) ? 'marked' : '',
+      result && auditCase.bugLines.includes(lineNumber) ? 'bug-line' : '',
+      result && selected.includes(lineNumber) && !auditCase.bugLines.includes(lineNumber) ? 'false-line' : '',
+      result && !selected.includes(lineNumber) && auditCase.bugLines.includes(lineNumber) ? 'missed-line' : ''
+    ].filter(Boolean).join(' ');
     return `<span class="code-line${classes ? ` ${classes}` : ''}"><span class="line-number" data-action="toggle-audit-line" data-case="${auditCase.id}" data-line="${lineNumber}" role="button" tabindex="${result ? '-1' : '0'}" aria-disabled="${Boolean(result)}" aria-label="标记第 ${lineNumber} 行">${lineNumber}</span><span class="line-code">${highlightSolidity(line) || ' '}</span></span>`;
   }).join('')}</code></pre>`;
 }
@@ -1011,6 +1016,15 @@ function bindShell() {
     if (event.target.closest('a')) {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '打开导航');
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '打开导航');
+      toggle.focus();
     }
   });
 }
@@ -1195,6 +1209,16 @@ document.addEventListener('click', (event) => {
       .then((analysis) => { state.diagnosisAnalysis = analysis; })
       .catch((error) => { state.diagnosisError = error.message; })
       .finally(() => { state.diagnosisBusy = false; render(); });
+    return;
+  }
+  const apiKeyToggle = event.target.closest('[data-action="toggle-api-key"]');
+  if (apiKeyToggle) {
+    const input = document.querySelector('#generator-key');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    apiKeyToggle.textContent = show ? '隐藏' : '显示';
+    apiKeyToggle.setAttribute('aria-pressed', String(show));
+    apiKeyToggle.setAttribute('aria-label', show ? '隐藏 API Key' : '显示 API Key');
     return;
   }
   const saveGeneratorSettings = event.target.closest('[data-action="save-generator-settings"]');
